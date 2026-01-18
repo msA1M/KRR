@@ -1,0 +1,423 @@
+@prefix : <http://www.semanticweb.org/medicines/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# Ontology Declaration
+<http://www.semanticweb.org/medicines/ontology> a owl:Ontology ;
+    rdfs:label "Medicines Knowledge Base Ontology" ;
+    rdfs:comment "Ontology for pharmaceutical medicines, diseases, manufacturers, and related information" ;
+    owl:versionInfo "1.0" .
+
+# ============================================
+# CLASS DEFINITIONS (20+ Classes)
+# ============================================
+
+# Core Classes
+:Medicine a owl:Class ;
+    rdfs:subClassOf schema:Product, dbo:Drug ;
+    rdfs:label "Medicine" ;
+    rdfs:comment "Pharmaceutical product or drug available in the market" .
+
+:Disease a owl:Class ;
+    rdfs:subClassOf dbo:Disease, schema:MedicalCondition ;
+    rdfs:label "Disease" ;
+    rdfs:comment "Medical condition or disease that medicines can treat" .
+
+:Manufacturer a owl:Class ;
+    rdfs:subClassOf schema:Organization, foaf:Organization, dbo:Company ;
+    rdfs:label "Manufacturer" ;
+    rdfs:comment "Pharmaceutical company that produces medicines" .
+
+:ActiveIngredient a owl:Class ;
+    rdfs:subClassOf dbo:ChemicalCompound ;
+    rdfs:label "Active Ingredient" ;
+    rdfs:comment "Chemical compound or active substance in a medicine" .
+
+:GenericName a owl:Class ;
+    rdfs:label "Generic Name" ;
+    rdfs:comment "Combination of active ingredients with their concentrations" .
+
+:Country a owl:Class ;
+    rdfs:subClassOf schema:Country, dbo:Country ;
+    rdfs:label "Country" ;
+    rdfs:comment "Country where manufacturer is located" .
+
+# Enumeration Class: DosageForm
+:DosageForm a owl:Class ;
+    rdfs:label "Dosage Form" ;
+    rdfs:comment "Physical form in which medicine is administered" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            :Gel :Tablet :Capsule :Injection 
+            :Cream :Soap :Lotion :Syrup 
+            :Spray :Solution
+        )
+    ] .
+
+:Gel a :DosageForm .
+:Tablet a :DosageForm .
+:Capsule a :DosageForm .
+:Injection a :DosageForm .
+:Cream a :DosageForm .
+:Soap a :DosageForm .
+:Lotion a :DosageForm .
+:Syrup a :DosageForm .
+:Spray a :DosageForm .
+:Solution a :DosageForm .
+
+:Price a owl:Class ;
+    rdfs:subClassOf schema:Offer, schema:PriceSpecification ;
+    rdfs:label "Price" ;
+    rdfs:comment "Pricing information for a medicine" .
+
+:PrescriptionRequirement a owl:Class ;
+    rdfs:label "Prescription Requirement" ;
+    rdfs:comment "Whether a medicine requires a prescription" .
+
+:DrugClass a owl:Class ;
+    rdfs:label "Drug Class" ;
+    rdfs:comment "Pharmacological category or class of drugs" .
+
+:DrugVariant a owl:Class ;
+    rdfs:label "Drug Variant" ;
+    rdfs:comment "Variant or different form of the same medicine" .
+
+:DrugContent a owl:Class ;
+    rdfs:label "Drug Content" ;
+    rdfs:comment "Detailed description and content information about the medicine" .
+
+:Indication a owl:Class ;
+    rdfs:label "Indication" ;
+    rdfs:comment "Medical use or indication for a medicine" .
+
+:Contraindication a owl:Class ;
+    rdfs:label "Contraindication" ;
+    rdfs:comment "Condition where medicine should not be used" .
+
+:SideEffect a owl:Class ;
+    rdfs:label "Side Effect" ;
+    rdfs:comment "Potential side effect of a medicine" .
+
+:Dosage a owl:Class ;
+    rdfs:label "Dosage" ;
+    rdfs:comment "Dosage information for a medicine" .
+
+:RouteOfAdministration a owl:Class ;
+    rdfs:label "Route of Administration" ;
+    rdfs:comment "Method of administering medicine" .
+
+:ProductURL a owl:Class ;
+    rdfs:label "Product URL" ;
+    rdfs:comment "URL to detailed product page" .
+
+:ImageURL a owl:Class ;
+    rdfs:label "Image URL" ;
+    rdfs:comment "URL to product image" .
+
+:DiseaseURL a owl:Class ;
+    rdfs:label "Disease URL" ;
+    rdfs:comment "URL to disease category page" .
+
+# ============================================
+# SPECIAL CLASS DEFINITIONS WITH RESTRICTIONS
+# ============================================
+
+# Cardinality Restriction: Medicine with exactly one Manufacturer
+:MedicineWithManufacturer a owl:Class ;
+    rdfs:subClassOf :Medicine ;
+    rdfs:label "Medicine with Manufacturer" ;
+    owl:equivalentClass [
+        a owl:Restriction ;
+        owl:onProperty :manufacturedBy ;
+        owl:cardinality 1
+    ] .
+
+# Union Class: Topical Medicine (Gel, Cream, or Lotion)
+:GelMedicine a owl:Class ;
+    rdfs:subClassOf :Medicine ;
+    rdfs:label "Gel Medicine" ;
+    owl:equivalentClass [
+        a owl:Restriction ;
+        owl:onProperty :hasDosageForm ;
+        owl:hasValue :Gel
+    ] .
+
+:CreamMedicine a owl:Class ;
+    rdfs:subClassOf :Medicine ;
+    rdfs:label "Cream Medicine" ;
+    owl:equivalentClass [
+        a owl:Restriction ;
+        owl:onProperty :hasDosageForm ;
+        owl:hasValue :Cream
+    ] .
+
+:LotionMedicine a owl:Class ;
+    rdfs:subClassOf :Medicine ;
+    rdfs:label "Lotion Medicine" ;
+    owl:equivalentClass [
+        a owl:Restriction ;
+        owl:onProperty :hasDosageForm ;
+        owl:hasValue :Lotion
+    ] .
+
+:TopicalMedicine a owl:Class ;
+    rdfs:subClassOf :Medicine ;
+    rdfs:label "Topical Medicine" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf (
+            :GelMedicine
+            :CreamMedicine
+            :LotionMedicine
+        )
+    ] .
+
+# Intersection Class: Prescription Medicine
+:PrescriptionMedicine a owl:Class ;
+    rdfs:subClassOf :Medicine ;
+    rdfs:label "Prescription Medicine" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Medicine
+            [
+                a owl:Restriction ;
+                owl:onProperty :requiresPrescription ;
+                owl:hasValue :Rx_Required
+            ]
+        )
+    ] .
+
+:Rx_Required a :PrescriptionRequirement .
+
+# Complement Class: Over-the-Counter Medicine
+:OverTheCounterMedicine a owl:Class ;
+    rdfs:subClassOf :Medicine ;
+    rdfs:label "Over-the-Counter Medicine" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:complementOf :PrescriptionMedicine
+    ] .
+
+# ============================================
+# OBJECT PROPERTY DEFINITIONS (7+ Properties)
+# ============================================
+
+:treats a owl:ObjectProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :Disease ;
+    rdfs:label "treats" ;
+    rdfs:comment "Medicine treats a specific disease" ;
+    owl:inverseOf :treatedBy .
+
+:treatedBy a owl:ObjectProperty ;
+    rdfs:domain :Disease ;
+    rdfs:range :Medicine ;
+    rdfs:label "treated by" ;
+    rdfs:comment "Disease is treated by a medicine" ;
+    owl:inverseOf :treats .
+
+:manufacturedBy a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :Manufacturer ;
+    rdfs:label "manufactured by" ;
+    rdfs:comment "Medicine is manufactured by a pharmaceutical company" ;
+    owl:inverseOf :produces .
+
+:produces a owl:ObjectProperty ;
+    rdfs:domain :Manufacturer ;
+    rdfs:range :Medicine ;
+    rdfs:label "produces" ;
+    rdfs:comment "Manufacturer produces medicines" ;
+    owl:inverseOf :manufacturedBy .
+
+:hasActiveIngredient a owl:ObjectProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :ActiveIngredient ;
+    rdfs:label "has active ingredient" ;
+    rdfs:comment "Medicine contains an active ingredient" ;
+    owl:inverseOf :isIngredientOf .
+
+:isIngredientOf a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:domain :ActiveIngredient ;
+    rdfs:range :Medicine ;
+    rdfs:label "is ingredient of" ;
+    rdfs:comment "Active ingredient is part of a medicine" ;
+    owl:inverseOf :hasActiveIngredient .
+
+:locatedIn a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Manufacturer ;
+    rdfs:range :Country ;
+    rdfs:label "located in" ;
+    rdfs:comment "Manufacturer is located in a country" .
+
+:hasGenericName a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :GenericName ;
+    rdfs:label "has generic name" ;
+    rdfs:comment "Medicine has a generic name" .
+
+:belongsToClass a owl:ObjectProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :DrugClass ;
+    rdfs:label "belongs to class" ;
+    rdfs:comment "Medicine belongs to a pharmacological class" .
+
+:hasDosageForm a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :DosageForm ;
+    rdfs:label "has dosage form" ;
+    rdfs:comment "Medicine is available in a specific dosage form" .
+
+# ============================================
+# DATATYPE PROPERTY DEFINITIONS (7+ Properties)
+# ============================================
+
+:medName a owl:DatatypeProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range xsd:string ;
+    rdfs:label "medicine name" ;
+    rdfs:comment "Name of the medicine" .
+
+:medURL a owl:DatatypeProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range xsd:string ;
+    rdfs:label "medicine URL" ;
+    rdfs:comment "URL to medicine product page" .
+
+:diseaseName a owl:DatatypeProperty ;
+    rdfs:domain :Disease ;
+    rdfs:range xsd:string ;
+    rdfs:label "disease name" ;
+    rdfs:comment "Name of the disease" .
+
+:diseaseCount a owl:DatatypeProperty ;
+    rdfs:domain :Disease ;
+    rdfs:range xsd:integer ;
+    rdfs:label "disease count" ;
+    rdfs:comment "Number of medicines available for this disease" .
+
+:manufacturerName a owl:DatatypeProperty ;
+    rdfs:domain :Manufacturer ;
+    rdfs:range xsd:string ;
+    rdfs:label "manufacturer name" ;
+    rdfs:comment "Name of the manufacturer" .
+
+:ingredientName a owl:DatatypeProperty ;
+    rdfs:domain :ActiveIngredient ;
+    rdfs:range xsd:string ;
+    rdfs:label "ingredient name" ;
+    rdfs:comment "Name of the active ingredient" .
+
+:finalPrice a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Price ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "final price" ;
+    rdfs:comment "Final selling price" .
+
+:mrp a owl:DatatypeProperty ;
+    rdfs:domain :Price ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "MRP" ;
+    rdfs:comment "Maximum Retail Price" .
+
+:discountPercentage a owl:DatatypeProperty ;
+    rdfs:domain :Price ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "discount percentage" ;
+    rdfs:comment "Discount percentage" .
+
+:currency a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Price ;
+    rdfs:range xsd:string ;
+    rdfs:label "currency" ;
+    rdfs:comment "Currency code" .
+
+:requiresPrescription a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :PrescriptionRequirement ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "requires prescription" ;
+    rdfs:comment "Whether prescription is required" .
+
+# ============================================
+# ADDITIONAL RELATIONSHIPS
+# ============================================
+
+:hasPrice a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :Price ;
+    rdfs:label "has price" .
+
+:requiresPrescriptionProp a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :PrescriptionRequirement ;
+    rdfs:label "requires prescription property" .
+
+:hasVariant a owl:ObjectProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :DrugVariant ;
+    rdfs:label "has variant" .
+
+:hasDrugContent a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :DrugContent ;
+    rdfs:label "has drug content" .
+
+:hasIndication a owl:ObjectProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :Indication ;
+    rdfs:label "has indication" .
+
+:hasContraindication a owl:ObjectProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :Contraindication ;
+    rdfs:label "has contraindication" .
+
+:hasSideEffect a owl:ObjectProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :SideEffect ;
+    rdfs:label "has side effect" .
+
+:hasInteraction a owl:ObjectProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :DrugInteraction ;
+    rdfs:label "has interaction" .
+
+:hasDosage a owl:ObjectProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :Dosage ;
+    rdfs:label "has dosage" .
+
+:hasRouteOfAdministration a owl:ObjectProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :RouteOfAdministration ;
+    rdfs:label "has route of administration" .
+
+:hasProductURL a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :ProductURL ;
+    rdfs:label "has product URL" .
+
+:hasImageURL a owl:ObjectProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :ImageURL ;
+    rdfs:label "has image URL" .
+
+:hasDiseaseURL a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Disease ;
+    rdfs:range :DiseaseURL ;
+    rdfs:label "has disease URL" .
+
+:containsIngredient a owl:ObjectProperty ;
+    rdfs:domain :GenericName ;
+    rdfs:range :ActiveIngredient ;
+    rdfs:label "contains ingredient" .
+

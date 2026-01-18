@@ -1,0 +1,347 @@
+@prefix : <http://www.semanticweb.org/medicines/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Include T-Box definitions
+# (In practice, you would import the T-Box file here)
+# This file contains both T-Box and A-Box for convenience
+
+# ============================================
+# T-BOX (Same as medicines_ontology_tbox.ttl)
+# ============================================
+
+<http://www.semanticweb.org/medicines/ontology> a owl:Ontology ;
+    rdfs:label "Medicines Knowledge Base Ontology with Individuals" ;
+    owl:versionInfo "1.0" .
+
+# Core Classes
+:Medicine a owl:Class ;
+    rdfs:subClassOf schema:Product, dbo:Drug .
+
+:Disease a owl:Class ;
+    rdfs:subClassOf dbo:Disease, schema:MedicalCondition .
+
+:Manufacturer a owl:Class ;
+    rdfs:subClassOf schema:Organization, foaf:Organization, dbo:Company .
+
+:ActiveIngredient a owl:Class ;
+    rdfs:subClassOf dbo:ChemicalCompound .
+
+:GenericName a owl:Class .
+:Country a owl:Class ;
+    rdfs:subClassOf schema:Country, dbo:Country .
+
+:DosageForm a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            :Gel :Tablet :Capsule :Injection 
+            :Cream :Soap :Lotion :Syrup 
+            :Spray :Solution
+        )
+    ] .
+
+:Gel a :DosageForm .
+:Tablet a :DosageForm .
+:Capsule a :DosageForm .
+:Injection a :DosageForm .
+:Cream a :DosageForm .
+:Soap a :DosageForm .
+:Lotion a :DosageForm .
+:Syrup a :DosageForm .
+:Spray a :DosageForm .
+:Solution a :DosageForm .
+
+:Price a owl:Class ;
+    rdfs:subClassOf schema:Offer, schema:PriceSpecification .
+
+:PrescriptionRequirement a owl:Class .
+
+:DrugClass a owl:Class .
+
+:Rx_Required a :PrescriptionRequirement .
+
+# Special Classes
+:TopicalMedicine a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf (
+            :GelMedicine :CreamMedicine :LotionMedicine
+        )
+    ] .
+
+:GelMedicine a owl:Class ;
+    rdfs:subClassOf :Medicine ;
+    owl:equivalentClass [
+        a owl:Restriction ;
+        owl:onProperty :hasDosageForm ;
+        owl:hasValue :Gel
+    ] .
+
+:PrescriptionMedicine a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Medicine
+            [
+                a owl:Restriction ;
+                owl:onProperty :requiresPrescriptionProp ;
+                owl:hasValue :Rx_Required
+            ]
+        )
+    ] .
+
+:OverTheCounterMedicine a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:complementOf :PrescriptionMedicine
+    ] .
+
+# Properties (abbreviated - full definitions in T-Box file)
+:treats a owl:ObjectProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :Disease ;
+    owl:inverseOf :treatedBy .
+
+:treatedBy a owl:ObjectProperty ;
+    rdfs:domain :Disease ;
+    rdfs:range :Medicine .
+
+:manufacturedBy a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :Manufacturer ;
+    owl:inverseOf :produces .
+
+:produces a owl:ObjectProperty ;
+    rdfs:domain :Manufacturer ;
+    rdfs:range :Medicine .
+
+:hasActiveIngredient a owl:ObjectProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :ActiveIngredient ;
+    owl:inverseOf :isIngredientOf .
+
+:isIngredientOf a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:domain :ActiveIngredient ;
+    rdfs:range :Medicine .
+
+:locatedIn a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Manufacturer ;
+    rdfs:range :Country .
+
+:hasGenericName a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :GenericName .
+
+:belongsToClass a owl:ObjectProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :DrugClass .
+
+:hasDosageForm a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :DosageForm .
+
+:hasPrice a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :Price .
+
+:requiresPrescriptionProp a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range :PrescriptionRequirement .
+
+:medName a owl:DatatypeProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range xsd:string .
+
+:medURL a owl:DatatypeProperty ;
+    rdfs:domain :Medicine ;
+    rdfs:range xsd:string .
+
+:diseaseName a owl:DatatypeProperty ;
+    rdfs:domain :Disease ;
+    rdfs:range xsd:string .
+
+:diseaseCount a owl:DatatypeProperty ;
+    rdfs:domain :Disease ;
+    rdfs:range xsd:integer .
+
+:manufacturerName a owl:DatatypeProperty ;
+    rdfs:domain :Manufacturer ;
+    rdfs:range xsd:string .
+
+:ingredientName a owl:DatatypeProperty ;
+    rdfs:domain :ActiveIngredient ;
+    rdfs:range xsd:string .
+
+:finalPrice a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Price ;
+    rdfs:range xsd:decimal .
+
+:mrp a owl:DatatypeProperty ;
+    rdfs:domain :Price ;
+    rdfs:range xsd:decimal .
+
+:discountPercentage a owl:DatatypeProperty ;
+    rdfs:domain :Price ;
+    rdfs:range xsd:decimal .
+
+:currency a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Price ;
+    rdfs:range xsd:string .
+
+:requiresPrescription a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :PrescriptionRequirement ;
+    rdfs:range xsd:boolean .
+
+:containsIngredient a owl:ObjectProperty ;
+    rdfs:domain :GenericName ;
+    rdfs:range :ActiveIngredient .
+
+# ============================================
+# A-BOX (INDIVIDUALS/INSTANCES)
+# ============================================
+
+# Example 1: AB NEXT Gel 20gm
+:AB_NEXT_Gel_20gm a :Medicine, :GelMedicine, :TopicalMedicine, :PrescriptionMedicine ;
+    :medName "AB NEXT Gel 20gm" ;
+    :medURL "https://www.netmeds.com/prescriptions/ab-next-gel-20gm" ;
+    :treats :Acne ;
+    :manufacturedBy :Lupin_Ltd ;
+    :hasActiveIngredient :Adapalene ;
+    :hasActiveIngredient :Benzoyl_Peroxide ;
+    :hasGenericName :Adapalene_BenzoylPeroxide_Combination ;
+    :hasDosageForm :Gel ;
+    :hasPrice :AB_NEXT_Price ;
+    :requiresPrescriptionProp :Rx_Required ;
+    :belongsToClass :Retinoids ;
+    :belongsToClass :Antiacne_Agents ;
+    owl:sameAs <http://dbpedia.org/resource/Adapalene> .
+
+:Acne a :Disease ;
+    :diseaseName "Acne" ;
+    :diseaseCount 358 ;
+    :treatedBy :AB_NEXT_Gel_20gm ;
+    owl:sameAs <http://dbpedia.org/resource/Acne> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q171497> .
+
+:Lupin_Ltd a :Manufacturer ;
+    :manufacturerName "Lupin Ltd" ;
+    :locatedIn :India ;
+    :produces :AB_NEXT_Gel_20gm ;
+    owl:sameAs <http://dbpedia.org/resource/Lupin_Pharmaceuticals> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q6705000> .
+
+:Adapalene a :ActiveIngredient ;
+    :ingredientName "Adapalene" ;
+    :isIngredientOf :AB_NEXT_Gel_20gm ;
+    owl:sameAs <http://dbpedia.org/resource/Adapalene> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q2823300> .
+
+:Benzoyl_Peroxide a :ActiveIngredient ;
+    :ingredientName "Benzoyl Peroxide" ;
+    :isIngredientOf :AB_NEXT_Gel_20gm ;
+    owl:sameAs <http://dbpedia.org/resource/Benzoyl_peroxide> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q409054> .
+
+:Adapalene_BenzoylPeroxide_Combination a :GenericName ;
+    :containsIngredient :Adapalene ;
+    :containsIngredient :Benzoyl_Peroxide .
+
+:AB_NEXT_Price a :Price ;
+    :finalPrice 409.33 ;
+    :mrp 465.15 ;
+    :discountPercentage 12.0 ;
+    :currency "INR" .
+
+:India a :Country ;
+    owl:sameAs <http://dbpedia.org/resource/India> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q668> .
+
+:Retinoids a :DrugClass .
+:Antiacne_Agents a :DrugClass .
+
+# Example 2: Acnedap Gel 15gm
+:Acnedap_Gel_15gm a :Medicine, :GelMedicine, :TopicalMedicine, :PrescriptionMedicine ;
+    :medName "Acnedap Gel 15gm" ;
+    :medURL "https://www.netmeds.com/prescriptions/acnedap-gel-15gm" ;
+    :treats :Acne ;
+    :manufacturedBy :Cipla_Ltd ;
+    :hasActiveIngredient :Dapsone ;
+    :hasGenericName :Dapsone_5_Percent ;
+    :hasDosageForm :Gel ;
+    :hasPrice :Acnedap_Price ;
+    :requiresPrescriptionProp :Rx_Required ;
+    :belongsToClass :Sulfone_Antibiotics ;
+    owl:sameAs <http://dbpedia.org/resource/Dapsone> .
+
+:Cipla_Ltd a :Manufacturer ;
+    :manufacturerName "Cipla Ltd" ;
+    :locatedIn :India ;
+    :produces :Acnedap_Gel_15gm ;
+    owl:sameAs <http://dbpedia.org/resource/Cipla> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q1092294> .
+
+:Dapsone a :ActiveIngredient ;
+    :ingredientName "Dapsone" ;
+    :isIngredientOf :Acnedap_Gel_15gm ;
+    owl:sameAs <http://dbpedia.org/resource/Dapsone> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q407241> .
+
+:Dapsone_5_Percent a :GenericName ;
+    :containsIngredient :Dapsone .
+
+:Acnedap_Price a :Price ;
+    :finalPrice 481.85 ;
+    :mrp 481.85 ;
+    :discountPercentage 0.0 ;
+    :currency "INR" .
+
+:Sulfone_Antibiotics a :DrugClass .
+
+# Example 3: ABAKA Gel 20gm
+:ABAKA_Gel_20gm a :Medicine, :GelMedicine, :TopicalMedicine, :PrescriptionMedicine ;
+    :medName "ABAKA Gel 20gm" ;
+    :treats :Acne ;
+    :manufacturedBy :Praise_Pharma ;
+    :hasActiveIngredient :Clindamycin ;
+    :hasActiveIngredient :Nicotinamide ;
+    :hasGenericName :Clindamycin_Nicotinamide_Combination ;
+    :hasDosageForm :Gel ;
+    :hasPrice :ABAKA_Price ;
+    :requiresPrescriptionProp :Rx_Required ;
+    :belongsToClass :Lincomycin_Antibiotics .
+
+:Praise_Pharma a :Manufacturer ;
+    :manufacturerName "PRAISE PHARMA" ;
+    :locatedIn :India .
+
+:Clindamycin a :ActiveIngredient ;
+    :ingredientName "Clindamycin" ;
+    :isIngredientOf :ABAKA_Gel_20gm ;
+    owl:sameAs <http://dbpedia.org/resource/Clindamycin> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q272788> .
+
+:Nicotinamide a :ActiveIngredient ;
+    :ingredientName "Nicotinamide" ;
+    :isIngredientOf :ABAKA_Gel_20gm ;
+    owl:sameAs <http://dbpedia.org/resource/Nicotinamide> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q161617> .
+
+:Clindamycin_Nicotinamide_Combination a :GenericName ;
+    :containsIngredient :Clindamycin ;
+    :containsIngredient :Nicotinamide .
+
+:ABAKA_Price a :Price ;
+    :finalPrice 96.80 ;
+    :mrp 110.00 ;
+    :discountPercentage 12.0 ;
+    :currency "INR" .
+
+:Lincomycin_Antibiotics a :DrugClass .
+

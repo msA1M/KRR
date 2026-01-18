@@ -1,0 +1,59 @@
+{
+  "total_individuals": 3,
+  "classifications": [
+    {
+      "individual": "AB_NEXT_Gel_20gm",
+      "asserted_types": [
+        "Medicine",
+        "GelMedicine",
+        "TopicalMedicine",
+        "PrescriptionMedicine"
+      ],
+      "inferred_types": [
+        "GelMedicine",
+        "TopicalMedicine",
+        "OverTheCounterMedicine"
+      ]
+    },
+    {
+      "individual": "Acnedap_Gel_15gm",
+      "asserted_types": [
+        "Medicine",
+        "GelMedicine",
+        "TopicalMedicine",
+        "PrescriptionMedicine"
+      ],
+      "inferred_types": [
+        "GelMedicine",
+        "TopicalMedicine",
+        "OverTheCounterMedicine"
+      ]
+    },
+    {
+      "individual": "ABAKA_Gel_20gm",
+      "asserted_types": [
+        "Medicine",
+        "GelMedicine",
+        "TopicalMedicine",
+        "PrescriptionMedicine"
+      ],
+      "inferred_types": [
+        "GelMedicine",
+        "TopicalMedicine",
+        "OverTheCounterMedicine"
+      ]
+    }
+  ],
+  "statistics": {
+    "GelMedicine": 3,
+    "TopicalMedicine": 3,
+    "OverTheCounterMedicine": 3
+  },
+  "validation": {
+    "functional_property_violations": 0,
+    "disjointness_violations": 0,
+    "union_class_count": 3,
+    "intersection_class_count": 0,
+    "complement_class_count": 3
+  }
+}

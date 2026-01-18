@@ -1,0 +1,326 @@
+@prefix : <http://www.semanticweb.org/medicines/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix schema: <http://schema.org/> .
+
+# ============================================
+# 10 ANNOTATED INDIVIDUALS FOR TESTING
+# ============================================
+# These individuals are annotated to test class definitions,
+# classifications, and reasoning capabilities
+
+# Individual 1: AB NEXT Gel 20gm
+# Tests: GelMedicine, TopicalMedicine, PrescriptionMedicine classification
+:AB_NEXT_Gel_20gm a :Medicine, :GelMedicine, :TopicalMedicine, :PrescriptionMedicine ;
+    rdfs:label "AB NEXT Gel 20gm" ;
+    rdfs:comment "Topical gel medicine for acne treatment containing Adapalene and Benzoyl Peroxide" ;
+    :medName "AB NEXT Gel 20gm" ;
+    :medURL "https://www.netmeds.com/prescriptions/ab-next-gel-20gm" ;
+    :treats :Acne ;
+    :manufacturedBy :Lupin_Ltd ;
+    :hasActiveIngredient :Adapalene ;
+    :hasActiveIngredient :Benzoyl_Peroxide ;
+    :hasGenericName :Adapalene_BenzoylPeroxide_Combination ;
+    :hasDosageForm :Gel ;
+    :hasPrice :AB_NEXT_Price ;
+    :requiresPrescriptionProp :Rx_Required ;
+    :belongsToClass :Retinoids ;
+    :belongsToClass :Antiacne_Agents ;
+    owl:sameAs <http://dbpedia.org/resource/Adapalene> .
+
+# Individual 2: Acnedap Gel 15gm
+# Tests: GelMedicine, TopicalMedicine, PrescriptionMedicine classification
+:Acnedap_Gel_15gm a :Medicine, :GelMedicine, :TopicalMedicine, :PrescriptionMedicine ;
+    rdfs:label "Acnedap Gel 15gm" ;
+    rdfs:comment "Topical gel medicine for acne treatment containing Dapsone" ;
+    :medName "Acnedap Gel 15gm" ;
+    :medURL "https://www.netmeds.com/prescriptions/acnedap-gel-15gm" ;
+    :treats :Acne ;
+    :manufacturedBy :Cipla_Ltd ;
+    :hasActiveIngredient :Dapsone ;
+    :hasGenericName :Dapsone_5_Percent ;
+    :hasDosageForm :Gel ;
+    :hasPrice :Acnedap_Price ;
+    :requiresPrescriptionProp :Rx_Required ;
+    :belongsToClass :Sulfone_Antibiotics ;
+    owl:sameAs <http://dbpedia.org/resource/Dapsone> .
+
+# Individual 3: ABAKA Gel 20gm
+# Tests: GelMedicine, TopicalMedicine, PrescriptionMedicine classification
+:ABAKA_Gel_20gm a :Medicine, :GelMedicine, :TopicalMedicine, :PrescriptionMedicine ;
+    rdfs:label "ABAKA Gel 20gm" ;
+    rdfs:comment "Topical gel medicine for acne treatment containing Clindamycin and Nicotinamide" ;
+    :medName "ABAKA Gel 20gm" ;
+    :treats :Acne ;
+    :manufacturedBy :Praise_Pharma ;
+    :hasActiveIngredient :Clindamycin ;
+    :hasActiveIngredient :Nicotinamide ;
+    :hasGenericName :Clindamycin_Nicotinamide_Combination ;
+    :hasDosageForm :Gel ;
+    :hasPrice :ABAKA_Price ;
+    :requiresPrescriptionProp :Rx_Required ;
+    :belongsToClass :Lincomycin_Antibiotics .
+
+# Individual 4: Acnecure Gel 20gm
+# Tests: GelMedicine, TopicalMedicine, PrescriptionMedicine classification
+:Acnecure_Gel_20gm a :Medicine, :GelMedicine, :TopicalMedicine, :PrescriptionMedicine ;
+    rdfs:label "Acnecure Gel 20gm" ;
+    rdfs:comment "Topical gel medicine for acne treatment containing Clarithromycin" ;
+    :medName "Acnecure Gel 20gm" ;
+    :treats :Acne ;
+    :manufacturedBy :Torque_Pharma ;
+    :hasActiveIngredient :Clarithromycin ;
+    :hasGenericName :Clarithromycin_1_Percent ;
+    :hasDosageForm :Gel ;
+    :hasPrice :Acnecure_Price ;
+    :requiresPrescriptionProp :Rx_Required ;
+    :belongsToClass :Macrolide_Antibiotics ;
+    owl:sameAs <http://dbpedia.org/resource/Clarithromycin> .
+
+# Individual 5: Atrest 25mg Tablet
+# Tests: PrescriptionMedicine classification (not TopicalMedicine)
+:Atrest_25mg_Tablet a :Medicine, :PrescriptionMedicine ;
+    rdfs:label "Atrest 25mg Tablet" ;
+    rdfs:comment "Oral tablet medicine for ADHD treatment containing Tetrabenazine" ;
+    :medName "Atrest 25mg Tablet 10'S" ;
+    :treats :ADHD ;
+    :manufacturedBy :Centaur_Pharma ;
+    :hasActiveIngredient :Tetrabenazine ;
+    :hasGenericName :Tetrabenazine_25mg ;
+    :hasDosageForm :Tablet ;
+    :hasPrice :Atrest_Price ;
+    :requiresPrescriptionProp :Rx_Required ;
+    :belongsToClass :VMAT2_Inhibitors .
+
+# Individual 6: Capnea Injection
+# Tests: PrescriptionMedicine classification (not TopicalMedicine)
+:Capnea_Injection a :Medicine, :PrescriptionMedicine ;
+    rdfs:label "Capnea Injection 1ml" ;
+    rdfs:comment "Injection medicine for apnea treatment containing Caffeine" ;
+    :medName "Capnea Injection 1ml" ;
+    :treats :ADHD ;
+    :manufacturedBy :Cipla_Ltd ;
+    :hasActiveIngredient :Caffeine ;
+    :hasGenericName :Caffeine_20mg ;
+    :hasDosageForm :Injection ;
+    :hasPrice :Capnea_Price ;
+    :requiresPrescriptionProp :Rx_Required ;
+    :belongsToClass :Methylxanthines .
+
+# Individual 7: Acne (Disease)
+# Tests: Disease class with multiple medicines
+:Acne a :Disease ;
+    rdfs:label "Acne" ;
+    rdfs:comment "Inflammatory skin condition characterized by pimples and blackheads" ;
+    :diseaseName "Acne" ;
+    :diseaseCount 358 ;
+    :treatedBy :AB_NEXT_Gel_20gm ;
+    :treatedBy :Acnedap_Gel_15gm ;
+    :treatedBy :ABAKA_Gel_20gm ;
+    :treatedBy :Acnecure_Gel_20gm ;
+    owl:sameAs <http://dbpedia.org/resource/Acne> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q171497> .
+
+# Individual 8: ADHD (Disease)
+# Tests: Disease class with multiple medicines
+:ADHD a :Disease ;
+    rdfs:label "Attention Deficit Hyperactivity Disorder" ;
+    rdfs:comment "Neurodevelopmental disorder characterized by inattention and hyperactivity" ;
+    :diseaseName "ADHD" ;
+    :diseaseCount 7 ;
+    :treatedBy :Atrest_25mg_Tablet ;
+    :treatedBy :Capnea_Injection ;
+    owl:sameAs <http://dbpedia.org/resource/Attention_deficit_hyperactivity_disorder> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q807186> .
+
+# Individual 9: Lupin Ltd (Manufacturer)
+# Tests: Manufacturer class with location
+:Lupin_Ltd a :Manufacturer ;
+    rdfs:label "Lupin Ltd" ;
+    rdfs:comment "Indian multinational pharmaceutical company" ;
+    :manufacturerName "Lupin Ltd" ;
+    :locatedIn :India ;
+    :produces :AB_NEXT_Gel_20gm ;
+    owl:sameAs <http://dbpedia.org/resource/Lupin_Pharmaceuticals> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q6705000> .
+
+# Individual 10: Cipla Ltd (Manufacturer)
+# Tests: Manufacturer class with multiple products
+:Cipla_Ltd a :Manufacturer ;
+    rdfs:label "Cipla Ltd" ;
+    rdfs:comment "Indian multinational pharmaceutical company" ;
+    :manufacturerName "Cipla Ltd" ;
+    :locatedIn :India ;
+    :produces :Acnedap_Gel_15gm ;
+    :produces :Capnea_Injection ;
+    owl:sameAs <http://dbpedia.org/resource/Cipla> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q1092294> .
+
+# Supporting Individuals for the 10 main individuals
+
+:Adapalene a :ActiveIngredient ;
+    rdfs:label "Adapalene" ;
+    rdfs:comment "Topical retinoid used for acne treatment" ;
+    :ingredientName "Adapalene" ;
+    :isIngredientOf :AB_NEXT_Gel_20gm ;
+    owl:sameAs <http://dbpedia.org/resource/Adapalene> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q2823300> .
+
+:Benzoyl_Peroxide a :ActiveIngredient ;
+    rdfs:label "Benzoyl Peroxide" ;
+    rdfs:comment "Antimicrobial agent used for acne treatment" ;
+    :ingredientName "Benzoyl Peroxide" ;
+    :isIngredientOf :AB_NEXT_Gel_20gm ;
+    owl:sameAs <http://dbpedia.org/resource/Benzoyl_peroxide> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q409054> .
+
+:Dapsone a :ActiveIngredient ;
+    rdfs:label "Dapsone" ;
+    rdfs:comment "Sulfone antibiotic used for acne treatment" ;
+    :ingredientName "Dapsone" ;
+    :isIngredientOf :Acnedap_Gel_15gm ;
+    owl:sameAs <http://dbpedia.org/resource/Dapsone> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q407241> .
+
+:Clindamycin a :ActiveIngredient ;
+    rdfs:label "Clindamycin" ;
+    rdfs:comment "Lincomycin antibiotic used for bacterial infections" ;
+    :ingredientName "Clindamycin" ;
+    :isIngredientOf :ABAKA_Gel_20gm ;
+    owl:sameAs <http://dbpedia.org/resource/Clindamycin> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q272788> .
+
+:Nicotinamide a :ActiveIngredient ;
+    rdfs:label "Nicotinamide" ;
+    rdfs:comment "Vitamin B3 complex used for skin conditions" ;
+    :ingredientName "Nicotinamide" ;
+    :isIngredientOf :ABAKA_Gel_20gm ;
+    owl:sameAs <http://dbpedia.org/resource/Nicotinamide> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q161617> .
+
+:Clarithromycin a :ActiveIngredient ;
+    rdfs:label "Clarithromycin" ;
+    rdfs:comment "Macrolide antibiotic used for bacterial infections" ;
+    :ingredientName "Clarithromycin" ;
+    :isIngredientOf :Acnecure_Gel_20gm ;
+    owl:sameAs <http://dbpedia.org/resource/Clarithromycin> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q422232> .
+
+:Tetrabenazine a :ActiveIngredient ;
+    rdfs:label "Tetrabenazine" ;
+    rdfs:comment "VMAT2 inhibitor used for movement disorders" ;
+    :ingredientName "Tetrabenazine" ;
+    :isIngredientOf :Atrest_25mg_Tablet .
+
+:Caffeine a :ActiveIngredient ;
+    rdfs:label "Caffeine" ;
+    rdfs:comment "CNS stimulant used for apnea treatment" ;
+    :ingredientName "Caffeine" ;
+    :isIngredientOf :Capnea_Injection .
+
+:Adapalene_BenzoylPeroxide_Combination a :GenericName ;
+    rdfs:label "Adapalene and Benzoyl Peroxide Combination" ;
+    :containsIngredient :Adapalene ;
+    :containsIngredient :Benzoyl_Peroxide .
+
+:Dapsone_5_Percent a :GenericName ;
+    rdfs:label "Dapsone 5%" ;
+    :containsIngredient :Dapsone .
+
+:Clindamycin_Nicotinamide_Combination a :GenericName ;
+    rdfs:label "Clindamycin and Nicotinamide Combination" ;
+    :containsIngredient :Clindamycin ;
+    :containsIngredient :Nicotinamide .
+
+:Clarithromycin_1_Percent a :GenericName ;
+    rdfs:label "Clarithromycin 1%" ;
+    :containsIngredient :Clarithromycin .
+
+:Tetrabenazine_25mg a :GenericName ;
+    rdfs:label "Tetrabenazine 25mg" ;
+    :containsIngredient :Tetrabenazine .
+
+:Caffeine_20mg a :GenericName ;
+    rdfs:label "Caffeine 20mg" ;
+    :containsIngredient :Caffeine .
+
+:AB_NEXT_Price a :Price ;
+    :finalPrice 409.33 ;
+    :mrp 465.15 ;
+    :discountPercentage 12.0 ;
+    :currency "INR" .
+
+:Acnedap_Price a :Price ;
+    :finalPrice 481.85 ;
+    :mrp 481.85 ;
+    :discountPercentage 0.0 ;
+    :currency "INR" .
+
+:ABAKA_Price a :Price ;
+    :finalPrice 96.80 ;
+    :mrp 110.00 ;
+    :discountPercentage 12.0 ;
+    :currency "INR" .
+
+:Acnecure_Price a :Price ;
+    :finalPrice 56.70 ;
+    :mrp 63.00 ;
+    :discountPercentage 10.0 ;
+    :currency "INR" .
+
+:Atrest_Price a :Price ;
+    :finalPrice 335.68 ;
+    :mrp 381.46 ;
+    :discountPercentage 12.0 ;
+    :currency "INR" .
+
+:Capnea_Price a :Price ;
+    :finalPrice 246.88 ;
+    :mrp 280.55 ;
+    :discountPercentage 12.0 ;
+    :currency "INR" .
+
+:India a :Country ;
+    rdfs:label "India" ;
+    owl:sameAs <http://dbpedia.org/resource/India> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q668> .
+
+:Rx_Required a :PrescriptionRequirement ;
+    :requiresPrescription true .
+
+:Retinoids a :DrugClass ;
+    rdfs:label "Retinoids" .
+
+:Antiacne_Agents a :DrugClass ;
+    rdfs:label "Antiacne Agents" .
+
+:Sulfone_Antibiotics a :DrugClass ;
+    rdfs:label "Sulfone Antibiotics" .
+
+:Lincomycin_Antibiotics a :DrugClass ;
+    rdfs:label "Lincomycin Antibiotics" .
+
+:Macrolide_Antibiotics a :DrugClass ;
+    rdfs:label "Macrolide Antibiotics" .
+
+:VMAT2_Inhibitors a :DrugClass ;
+    rdfs:label "VMAT2 Inhibitors" .
+
+:Methylxanthines a :DrugClass ;
+    rdfs:label "Methylxanthines" .
+
+:Praise_Pharma a :Manufacturer ;
+    :manufacturerName "PRAISE PHARMA" ;
+    :locatedIn :India .
+
+:Torque_Pharma a :Manufacturer ;
+    :manufacturerName "Torque Pharmaceuticals Pvt Ltd (Generics)" ;
+    :locatedIn :India .
+
+:Centaur_Pharma a :Manufacturer ;
+    :manufacturerName "Centaur Pharmaceuticals Pvt Ltd" ;
+    :locatedIn :India .
+
